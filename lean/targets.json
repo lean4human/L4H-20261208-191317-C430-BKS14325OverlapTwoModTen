@@ -9,5 +9,35 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-191317-C430-BKS14325OverlapTwoModTen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $j\\ge 1$, let $A(j)$ count the permutations of $\\{1,\\ldots,3j+2\\}$ with a consecutive occurrence of $14325$ starting at each position $1+3t$ for $0\\le t<j$. Does the following formula hold for every such $j$?\n$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{if } j+1=2^k \\text{ for some integer } k\\ge 1,\\\\\n6 & \\text{otherwise}.\n\\end{cases}\n$$",
+          "title": "Modulo-ten congruence for overlap-2 packings of 14325 (Blitvić–Kammoun–Steingrímsson, §7 item 11)",
+          "value": "This asks whether the residue of the packing count is determined by the binary form of the number of prescribed windows for all j. It concerns the same enumeration sequence as OEIS A274644 in Table 1."
+        },
+        "zh": {
+          "statement": "对每个整数 $j\\ge 1$，设 $A(j)$ 为 $\\{1,\\ldots,3j+2\\}$ 的排列中，在每个位置 $1+3t$（$0\\le t<j$）均出现连续模式 $14325$ 的排列数。是否对所有这样的 $j$ 都有下列余数公式？\n$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{若存在整数 } k\\ge 1 \\text{ 使 } j+1=2^k,\\\\\n6 & \\text{其余情形}。\n\\end{cases}\n$$",
+          "title": "Blitvić、Kammoun 与 Steingrímsson 关于重叠 2 位的 14325 模式装填的模 10 同余（第 7 节第 11 项第一条）",
+          "value": "本题考察指定窗口数的二进制形式是否对所有规模都决定装填计数的模 10 余数。原论文表 1 将该计数序列列为 OEIS A274644。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Natasha Blitvić",
+          "Mohammed Slim Kammoun",
+          "Einar Steingrímsson"
+        ],
+        "locator": "§7, item 11, first assertion (printed and PDF p. 49)",
+        "path": "README.md",
+        "prior_credit": "Blitvić, Kammoun and Steingrímsson report that the congruence holds through at least 23 prescribed occurrences. TrureTuring formalizes the universal congruence for the same permutation count in D5.S3.Combinatorics.Permutation.BlitvicKammounSteingrimsson14325Core.count_mod_ten at commit b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+        "revision": "c9aeaf2b1b03424b96ef42c0faeb715b43acb17d",
+        "sha256": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86"
+      },
+      "state": "preparing",
+      "target_digest": "8d25e787029caa7233df14189b2ce90e6fb929df2683527355da3d58feb5b708"
+    }
+  }
 }
