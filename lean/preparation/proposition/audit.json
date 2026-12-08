@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=1 the length is 5. The premise excludes j=0, where natural subtraction would truncate.",
+      "clause": "permutations-and-positive-index",
+      "conclusion": "The substantive residue equation is asserted for the whole source domain.",
+      "definitions": "For K=5 and m=2, Definition 2.6 gives length 5+(j−1)·3 = 3j+2. Adding one to Fin values transports a finite permutation to a permutation of the source alphabet.",
+      "dependencies": "Paper Definitions 2.3 and 2.6, equation (2.1), and the finite permutation type in Target.lean.",
+      "hypotheses": "The pattern and overlap are fixed at 14325 and two. The only variable hypothesis is j ≥ 1.",
+      "nonvacuity": "At j=1 the sole packing is the permutation 14325. Direct enumeration by strict comparisons at j=1 and j=2 gives 1 and 6 permutations respectively.",
+      "quantifiers": "Every positive integer j is represented by exactly one natural number satisfying 1 ≤ j. There is no upper bound on j.",
+      "scope_and_credit": "The packing convention and the first modular observation are due to Blitvić, Kammoun and Steingrímsson in arXiv:2610.29846v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 there is one window starting at position 1. For larger j both endpoints of every length-five interval are included.",
+      "clause": "prescribed-windows",
+      "conclusion": "The window function samples the exact prescribed consecutive entries.",
+      "definitions": "The zero-based offset 3t+a becomes one-based position 1+3t+a. The stride is 5−2=3, so adjacent windows share two positions.",
+      "dependencies": "Paper Definitions 2.3 and 2.6 and equation (2.1).",
+      "hypotheses": "Each start and offset lies in the source permutation. The last offset of the last prescribed window is position 3j+2 in one-based notation.",
+      "nonvacuity": "The window starts are available for every admissible j. The shared pair is increasing in the prefix and suffix of 14325, so each new window extends the order.",
+      "quantifiers": "Fin j ranges over every prescribed window t=0,…,j−1. Fin 5 ranges over its five consecutive offsets.",
+      "scope_and_credit": "The indexed windows implement the fixed-overlap packing of the three source authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal offsets give two false comparisons. The first and last rank of the finite alphabet are included.",
+      "clause": "strict-comparisons-and-cardinality",
+      "conclusion": "Each qualifying permutation contributes one to A(j) under Definition 2.6 and Remark 2.7.",
+      "definitions": "The rank vector [0,3,2,1,4] subtracts one from [1,4,3,2,5] and preserves all strict inequalities. Nat.card counts the subtype of qualifying bijections.",
+      "dependencies": "Paper Definitions 2.2, 2.3 and 2.6, Remark 2.7, Mathlib Equiv.Perm and Nat.card.",
+      "hypotheses": "Membership requires precisely the comparisons in the prescribed windows. No test is imposed at a different starting position.",
+      "nonvacuity": "At j=1 the unique qualifying bijection has one-line notation 14325. At each later window its two shared entries have increasing ranks, allowing an extension to a total order by inserting the three new entries.",
+      "quantifiers": "For each actual permutation, for every prescribed window and every ordered pair of its positions the strict comparisons agree in both directions.",
+      "scope_and_credit": "The source convention comes from the paper. TrureTuring's fixed PackingMaximumRefutation.count definition is definitionally equal to the count in the frozen target at pattern 14325 and overlap two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the exponent k=1 gives remainder 1. At j=2 no positive k gives j+1=3 and the target requires remainder 6.",
+      "clause": "modulo-ten-dyadic-branches",
+      "conclusion": "The dyadic branch has remainder 1 and the complementary branch has remainder 6, as in the first paragraph of §7 item 11.",
+      "definitions": "Natural remainder modulo 10 represents the two original congruences. For positive j, j=2^k−1 is equivalent to j+1=2^k, and k=0 would give j=0.",
+      "dependencies": "arXiv:2610.29846v1 §7 item 11, printed and PDF page 49, first assertion. The pinned theorem count_mod_ten supplies the full universal statement.",
+      "hypotheses": "Both residue branches use the same count at the same overlap two and the same positive j.",
+      "nonvacuity": "The two branches are represented by the actual counts at j=1 and j=2.",
+      "quantifiers": "For every positive j, the branch test is whether there exists a positive integer k with j+1=2^k.",
+      "scope_and_credit": "The paper credits Blitvić, Kammoun and Steingrímsson with the observed law through at least 23 occurrences. TrureTuring supplies the universal formal proof. The four-divisibility regularity in the final paragraph is a separate source assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa7cb326559805bd5856e9a06ef8efdf1537805265cc1829b42c827d6ed92643",
+  "repository": "lean4human/L4H-20261208-191317-C430-BKS14325OverlapTwoModTen",
+  "reviewer_operation": "site-review-6YPffzu4S4LtT1_P-8nC9PwBmS65hbl5LgoqGEDxEJE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript and the bilingual publication state the first assertion of §7 item 11 with the complete packing convention of Definitions 2.2, 2.3, 2.6 and Remark 2.7. The exact target implements the positive-j range, permutation length, every prescribed start and pairwise comparison, the cardinality of the resulting subtype, and both modulo-ten residues. The paper reports evidence through at least 23 occurrences. The universal Lean theorem uses a definitionally equal count. The four-divisibility statement in the next paragraph has a separate record.",
+  "source_digest": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86",
+  "target_id": "proposition"
+}

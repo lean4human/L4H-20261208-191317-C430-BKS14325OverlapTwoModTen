@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $j\\ge 1$, let $A(j)$ count the permutations of $\\{1,\\ldots,3j+2\\}$",
+      "id": "permutations-and-positive-index",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with a consecutive occurrence of $14325$ starting at each position $1+3t$ for $0\\le t<j$.",
+      "id": "prescribed-windows",
+      "lean_fragment": "⟨t.val * 3 + a.val, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Additional occurrences are allowed, and each qualifying permutation is counted once.",
+      "id": "strict-comparisons-and-cardinality",
+      "lean_fragment": "Nat.card {σ : Equiv.Perm (Fin (5 + (j - 1) * 3)) //\n    ∀ (t : Fin j) (a b : Fin 5),\n      σ (bks14325Window j t a) < σ (bks14325Window j t b) ↔\n        bks14325Pattern a < bks14325Pattern b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following formula hold for every such $j$?",
+      "id": "modulo-ten-dyadic-branches",
+      "lean_fragment": "bks14325PackingCount j % 10 =\n      if (∃ k : ℕ, 1 ≤ k ∧ j + 1 = 2 ^ k) then 1 else 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9aeaf2b1b03424b96ef42c0faeb715b43acb17d",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the actual count has remainder one at positive Mersenne indices and six at every other positive index. TrureTuring's count_mod_ten proves the law for the entire family.",
+      "credit": "Natasha Blitvić, Mohammed Slim Kammoun, and Einar Steingrímsson stated the pattern and reported computational evidence through at least 23 occurrences in arXiv:2610.29846v1, §7 item 11. TrureTuring contributors proved the universal law in count_mod_ten at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "The authors observed a regularity modulo ten in the enumeration of overlap-two packings of the pattern 14325. The count sequence appears in Table 1 as OEIS A274644.",
+      "statement": "For every integer $j\\ge 1$, let $A(j)$ count the permutations of $\\{1,\\ldots,3j+2\\}$ with a consecutive occurrence of $14325$ starting at each position $1+3t$ for $0\\le t<j$. Does the following formula hold for every such $j$?\n$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{if } j+1=2^k \\text{ for some integer } k\\ge 1,\\\\\n6 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "title": "Modulo-ten congruence for overlap-2 packings of 14325 (Blitvić–Kammoun–Steingrímsson, §7 item 11)"
+    },
+    "zh": {
+      "contribution": "目标询问实际装填计数在正梅森指标处的余数是否为 1，并且在其他正指标处是否均为 6。TrureTuring 的 count_mod_ten 证明了整个范围内的同余。",
+      "credit": "Natasha Blitvić、Mohammed Slim Kammoun 和 Einar Steingrímsson 在 arXiv:2610.29846v1 第 7 节第 11 项提出该规律，并报告至少核验到 23 次出现。TrureTuring 贡献者在固定提交 b89bb4cfce96ac716857dc8d6ff588befbf65ffd 的 count_mod_ten 中给出全称证明。",
+      "motivation": "论文作者观察到，模式 14325 在重叠两位时，其装填计数的模 10 余数有规律。论文表 1 将该计数序列列为 OEIS A274644。",
+      "statement": "对每个整数 $j\\ge 1$，设 $A(j)$ 为 $\\{1,\\ldots,3j+2\\}$ 的排列中，在每个位置 $1+3t$（$0\\le t<j$）均出现连续模式 $14325$ 的排列数。是否对所有这样的 $j$ 都有下列余数公式？\n$$\nA(j)\\bmod 10 =\n\\begin{cases}\n1 & \\text{若存在整数 } k\\ge 1 \\text{ 使 } j+1=2^k,\\\\\n6 & \\text{其余情形}。\n\\end{cases}\n$$",
+      "title": "Blitvić、Kammoun 与 Steingrímsson 关于重叠 2 位的 14325 模式装填的模 10 同余（第 7 节第 11 项第一条）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-191317-C430-BKS14325OverlapTwoModTen",
+  "review_scope": {
+    "boundary_cases": "At j=1 there is one five-position window and remainder 1. At j=2 there are two windows and remainder 6. Definition 2.6 starts at j=1.",
+    "correspondence": {
+      "conclusion": "A(j) modulo 10 equals one if j+1=2^k for some k≥1 and six otherwise.",
+      "correspondence": "Shift positions and values up by one to recover the paper's alphabet and indices. All strict comparisons are preserved. The exact cardinality and the two residue branches give the positive proposition underlying the paper's observation.",
+      "definitions": "Definitions 2.2, 2.3, 2.6 and Remark 2.7 give order isomorphism, prescribed consecutive windows, exact permutation length and permission for additional occurrences.",
+      "hypotheses": "Natural j ≥ 1, actual permutations, pattern 14325, length 3j+2 and stride three.",
+      "reviewer": "site-review-6YPffzu4S4LtT1_P-8nC9PwBmS65hbl5LgoqGEDxEJE",
+      "scope": "The full modulo-ten assertion for every positive j. The later paragraph in item 11 concerns divisibility by four. Conjecture 7.1 and item 10 concern other packing questions.",
+      "source_statement": "Blitvić, Kammoun and Steingrímsson, arXiv:2610.29846v1 (21 October 2026), §7 item 11, first assertion, printed and PDF page 49. The paper reports congruence to 6 modulo 10 except at j=2^k−1, where the congruence is to 1."
+    },
+    "dependencies": "Paper Definitions 2.2, 2.3, 2.6 and Remark 2.7, plus the first assertion of §7 item 11. The proof cites the pinned TrureTuring theorem on the literal permutation count.",
+    "domains": "Positive j and k, finite permutations on Fin (5+(j−1)·3), and comparison tests on Fin j and pairs in Fin 5.",
+    "nonvacuity": "Pattern 14325 is itself a packing at j=1. The common two ranks of neighboring windows are increasing, and the total order can be extended at each step by inserting the three new positions.",
+    "preparer": "site-publication-c9aeaf2b1b03424b96ef42c0faeb715b43acb17d",
+    "reviewer": "site-review-6YPffzu4S4LtT1_P-8nC9PwBmS65hbl5LgoqGEDxEJE",
+    "source_sha256": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86",
+    "target_digest": "8d25e787029caa7233df14189b2ce90e6fb929df2683527355da3d58feb5b708"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Natasha Blitvić",
+      "Mohammed Slim Kammoun",
+      "Einar Steingrímsson"
+    ],
+    "locator": "§7, item 11, first assertion (printed and PDF p. 49)",
+    "path": "README.md",
+    "prior_credit": "Blitvić, Kammoun and Steingrímsson report that the congruence holds through at least 23 prescribed occurrences. TrureTuring formalizes the universal congruence for the same permutation count in D5.S3.Combinatorics.Permutation.BlitvicKammounSteingrimsson14325Core.count_mod_ten at commit b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+    "revision": "c9aeaf2b1b03424b96ef42c0faeb715b43acb17d",
+    "sha256": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86"
+  },
+  "source_digest": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86",
+  "sources": {
+    "README.md": {
+      "sha256": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen scoped Classical\n\n/-- The ranks of 14325, with indices and ranks starting at zero. -/\ndef bks14325Pattern : Fin 5 → Fin 5 := ![0, 3, 2, 1, 4]\n\n/-- Zero-based position of offset `a` in prescribed window `t`. -/\ndef bks14325Window (j : ℕ) (t : Fin j) (a : Fin 5) :\n    Fin (5 + (j - 1) * 3) :=\n  ⟨t.val * 3 + a.val, by omega⟩\n\n/-- Count permutations satisfying all prescribed windows, allowing additional occurrences. -/\nnoncomputable def bks14325PackingCount (j : ℕ) : ℕ :=\n  Nat.card {σ : Equiv.Perm (Fin (5 + (j - 1) * 3)) //\n    ∀ (t : Fin j) (a b : Fin 5),\n      σ (bks14325Window j t a) < σ (bks14325Window j t b) ↔\n        bks14325Pattern a < bks14325Pattern b}\n\n/-- Blitvić–Kammoun–Steingrímsson, §7 item 11, first assertion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ, 1 ≤ j →\n    bks14325PackingCount j % 10 =\n      if (∃ k : ℕ, 1 ≤ k ∧ j + 1 = 2 ^ k) then 1 else 6\n",
+    "state": "preparing",
+    "target_digest": "8d25e787029caa7233df14189b2ce90e6fb929df2683527355da3d58feb5b708"
+  },
+  "target_id": "proposition"
+}
