@@ -24,6 +24,30 @@
           "value": "本题考察指定窗口数的二进制形式是否对所有规模都决定装填计数的模 10 余数。原论文表 1 将该计数序列列为 OEIS A274644。"
         }
       },
+      "review": {
+        "boundary_cases": "At j=1 there is one five-position window and remainder 1. At j=2 there are two windows and remainder 6. Definition 2.6 starts at j=1.",
+        "correspondence": {
+          "conclusion": "A(j) modulo 10 equals one if j+1=2^k for some k≥1 and six otherwise.",
+          "correspondence": "Shift positions and values up by one to recover the paper's alphabet and indices. All strict comparisons are preserved. The exact cardinality and the two residue branches give the positive proposition underlying the paper's observation.",
+          "definitions": "Definitions 2.2, 2.3, 2.6 and Remark 2.7 give order isomorphism, prescribed consecutive windows, exact permutation length and permission for additional occurrences.",
+          "hypotheses": "Natural j ≥ 1, actual permutations, pattern 14325, length 3j+2 and stride three.",
+          "reviewer": "site-review-6YPffzu4S4LtT1_P-8nC9PwBmS65hbl5LgoqGEDxEJE",
+          "scope": "The full modulo-ten assertion for every positive j. The later paragraph in item 11 concerns divisibility by four. Conjecture 7.1 and item 10 concern other packing questions.",
+          "source_statement": "Blitvić, Kammoun and Steingrímsson, arXiv:2610.29846v1 (21 October 2026), §7 item 11, first assertion, printed and PDF page 49. The paper reports congruence to 6 modulo 10 except at j=2^k−1, where the congruence is to 1."
+        },
+        "dependencies": "Paper Definitions 2.2, 2.3, 2.6 and Remark 2.7, plus the first assertion of §7 item 11. The proof cites the pinned TrureTuring theorem on the literal permutation count.",
+        "domains": "Positive j and k, finite permutations on Fin (5+(j−1)·3), and comparison tests on Fin j and pairs in Fin 5.",
+        "evidence": {
+          "audit_sha256": "e611c56c9f309947d6f9c91e45e3e8681789ddd99b95fff6ce26122018b17eda",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa7cb326559805bd5856e9a06ef8efdf1537805265cc1829b42c827d6ed92643"
+        },
+        "nonvacuity": "Pattern 14325 is itself a packing at j=1. The common two ranks of neighboring windows are increasing, and the total order can be extended at each step by inserting the three new positions.",
+        "preparer": "site-publication-c9aeaf2b1b03424b96ef42c0faeb715b43acb17d",
+        "reviewer": "site-review-6YPffzu4S4LtT1_P-8nC9PwBmS65hbl5LgoqGEDxEJE",
+        "source_sha256": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86",
+        "target_digest": "8d25e787029caa7233df14189b2ce90e6fb929df2683527355da3d58feb5b708"
+      },
       "source": {
         "authors": [
           "Natasha Blitvić",
@@ -36,7 +60,7 @@
         "revision": "c9aeaf2b1b03424b96ef42c0faeb715b43acb17d",
         "sha256": "f06e388675f8dbc2fb04729182fac2d5ef71f099d522dfa51a9e5f68b4db9c86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8d25e787029caa7233df14189b2ce90e6fb929df2683527355da3d58feb5b708"
     }
   }
